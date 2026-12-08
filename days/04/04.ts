@@ -1,10 +1,12 @@
 import fs from "node:fs";
+import { get } from "node:http";
 
 const input = fs.readFileSync("days/04/input.txt", "utf-8");
 
 const timestamp = performance.now();
 
 const barcodes = input.split("\n").map((i) => i.split(""));
+const massiveBarcode = input.replaceAll("\n", "").split("")
 
 let instructions = 0
 
@@ -37,6 +39,8 @@ barcodes.forEach((barcode) => {
   instructions += requiredInstructions
 })
 
+const massiveInstructions = getInstructions(massiveBarcode)
 
 console.log("Minimum amount of instructions: " + instructions);
+console.log("For one massive Barcode, minimum amount of instructions is: " + massiveInstructions)
 console.log("Time: " + (performance.now() - timestamp).toFixed(2) + " ms");
